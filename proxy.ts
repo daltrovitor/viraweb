@@ -5,6 +5,13 @@ import type { NextRequest } from "next/server"
 /** Legacy checkout links from the former Odonto product keep resolving on its own domain. */
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl
+  const hostname = request.headers.get("host")?.split(":")[0]?.toLowerCase()
+  if (hostname === "blacksushi.viraweb.dev.br" && pathname === "/") {
+    const proposal = request.nextUrl.clone()
+    proposal.pathname = "/proposta-black-sushi"
+    return NextResponse.rewrite(proposal)
+  }
+
   if (pathname.includes("/checkout")) {
     return NextResponse.redirect(new URL(`https://odonto.viraweb.dev.br${pathname}${search}`), 301)
   }

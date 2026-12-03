@@ -1,4 +1,4 @@
-const video = '/lou/lou-bistro-comparativo.mp4';
+const video = '/lou/lou-bistro-rolagem.mp4';
 const offers = [
   {
     title: 'Site institucional',
@@ -50,8 +50,7 @@ export default function Proposal() {
         <h1>Lou <em>Bistrô.</em></h1>
         <p>Proposta comercial da ViraWeb para o site, as reservas e o atendimento à mesa.</p>
         <figure className="commercial-film">
-          <video aria-label="Site de R$ 1.500 versus site de R$ 5.000 para o Lou Bistrô" src={video} poster="/lou/comparativo-capa.jpg" controls playsInline preload="metadata" width="1280" height="720" />
-          <figcaption><span>Comparativo de experiências · Valores ilustrativos</span><a href="/lou-bistro/site" className="line-link">Abrir site</a><a href={video} download className="line-link">Baixar vídeo</a></figcaption>
+          <video aria-label="Rolagem do site do Lou Bistrô" src={video} poster="/lou/rolagem-capa.jpg" controls playsInline preload="metadata" width="1280" height="720" />
         </figure>
       </div>
       <section className="commercial-pricing" id="investimento" aria-labelledby="investimento-titulo">

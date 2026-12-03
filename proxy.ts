@@ -12,7 +12,11 @@ export function proxy(request: NextRequest) {
     return NextResponse.rewrite(proposal)
   }
 
-  if ((hostname === "loubistro.viraweb.dev.br" || hostname === "xn--lowbistr-c4a.viraweb.dev.br") && pathname === "/") {
+  if (hostname === "xn--lowbistr-c4a.viraweb.dev.br") {
+    return NextResponse.redirect(new URL(`https://loubistro.viraweb.dev.br${pathname}${search}`), 308)
+  }
+
+  if (hostname === "loubistro.viraweb.dev.br" && pathname === "/") {
     const proposal = request.nextUrl.clone()
     proposal.pathname = "/lou-bistro"
     return NextResponse.rewrite(proposal)

@@ -12,6 +12,12 @@ export function proxy(request: NextRequest) {
     return NextResponse.rewrite(proposal)
   }
 
+  if (hostname === "xn--lowbistr-c4a.viraweb.dev.br" && pathname === "/") {
+    const proposal = request.nextUrl.clone()
+    proposal.pathname = "/lou-bistro"
+    return NextResponse.rewrite(proposal)
+  }
+
   if (pathname.includes("/checkout")) {
     return NextResponse.redirect(new URL(`https://odonto.viraweb.dev.br${pathname}${search}`), 301)
   }

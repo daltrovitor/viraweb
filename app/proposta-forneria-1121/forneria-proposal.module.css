@@ -1,0 +1,13 @@
+.page.page {
+  --paper: #f6e9cf;
+  --ink: #21190f;
+  --muted: #5f4737;
+  --accent: #a12d16;
+  --line: #ccb89d;
+  --dark: #472119;
+  --light: #f6e9cf;
+}
+
+.page.page h1 {
+  max-width: none;
+}
